@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
     <meta charset="UTF-8">
-    <title>HooL Admin · Heslový prístup</title>
+    <title>HooL Admin · Databáza účtov</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -15,7 +15,7 @@
             background: radial-gradient(circle at top, #1b2838 0%, #171a21 65%);
         }
         .container {
-            max-width: 840px;
+            max-width: 860px;
             margin: 0 auto;
             background: rgba(16, 24, 34, 0.92);
             border: 1px solid #293e54;
@@ -122,9 +122,15 @@
         td {
             padding: 9px 10px;
             border-bottom: 1px solid #1f2f40;
+            vertical-align: middle;
         }
         .msg {
             color: #f28b82;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .msg-ok {
+            color: #a4d007;
             font-size: 12px;
             margin-top: 8px;
         }
@@ -134,31 +140,34 @@
             align-items: center;
             gap: 10px;
         }
+        .actions-cell {
+            display: flex;
+            gap: 6px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header-bar">
             <h1>HOOL · ADMIN</h1>
-            <span class="sub">2016 Restricted Access</span>
+            <span class="sub">2016 Account Database</span>
         </div>
 
-        <!-- Prihlásenie heslom -->
         <div id="lock-view" class="login-box">
             <form onsubmit="unlockWithPassword(event)">
                 <label for="admin-pass">Admin heslo</label>
                 <input type="password" id="admin-pass" placeholder="Zadaj admin heslo..." autocomplete="off" required>
-                <button type="submit" class="btn btn-green" style="width: 100%; padding: 9px;">Prihlásiť sa do databázy</button>
+                <button type="submit" class="btn btn-green" style="width: 100%; padding: 9px;">Prihlásiť sa</button>
                 <div id="err" class="msg"></div>
             </form>
         </div>
 
-        <!-- Odomknutý panel -->
         <div id="panel-view" style="display: none;">
             <div class="top-actions">
                 <button class="btn" onclick="loadUsers()">Obnoviť zoznam</button>
-                <button class="btn btn-danger" onclick="lockPanel()">Odhlásiť / Zamknúť</button>
+                <button class="btn btn-danger" onclick="lockPanel()">Zamknúť</button>
             </div>
+            <div id="status-msg"></div>
             <div id="table-wrap"></div>
         </div>
     </div>
@@ -166,9 +175,19 @@
     <script>
         const SUPABASE_URL = "https://TVOJ-PROJEKT.supabase.co";
         const SUPABASE_ANON_KEY = "TVOJ-ANON-PUBLIC-KLUC";
-        const ADMIN_PASSWORD = "HooL2016!"; // Zmeň si na svoje heslo
+        const ADMIN_PASSWORD = "HooL2016!"; // Zmeň si na vlastné heslo
 
         let isAuthorized = false;
+        let cachedUsers = [];
+
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         function unlockWithPassword(e) {
             e.preventDefault();
@@ -191,67 +210,11 @@
 
         function lockPanel() {
             isAuthorized = false;
+            cachedUsers = [];
             document.getElementById('table-wrap').innerHTML = '';
+            document.getElementById('status-msg').innerHTML = '';
             document.getElementById('panel-view').style.display = 'none';
             document.getElementById('lock-view').style.display = 'block';
         }
 
         async function loadUsers() {
-            if (!isAuthorized) return;
-            const wrap = document.getElementById('table-wrap');
-            wrap.innerHTML = '<p style="color:#8f98a0;">Načítavam účty...</p>';
-
-            try {
-                const res = await fetch(`${SUPABASE_URL}/rest/v1/hool_users?select=*&order=id.desc`, {
-                    headers: {
-                        "apikey": SUPABASE_ANON_KEY,
-                        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
-                    }
-                });
-                const users = await res.json();
-                if (!Array.isArray(users) || users.length === 0) {
-                    wrap.innerHTML = '<p style="color:#8f98a0;">Zatiaľ nie sú v databáze žiadni používatelia.</p>';
-                    return;
-                }
-
-                let html = `<table><thead><tr><th>Meno</th><th>E-mail</th><th>Heslo</th><th>Akcie</th></tr></thead><tbody>`;
-                users.forEach(u => {
-                    const info = `Meno: ${u.username} | E-mail: ${u.email} | Heslo: ${u.password}`;
-                    html += `<tr>
-                        <td><strong>${u.username}</strong></td>
-                        <td>${u.email}</td>
-                        <td><code>${u.password}</code></td>
-                        <td>
-                            <button class="btn" style="padding:4px 10px;font-size:11px;" onclick="copyText('${info.replace(/'/g, "\\'")}')">Kopírovať</button>
-                            <button class="btn btn-danger" style="padding:4px 10px;font-size:11px;" onclick="deleteUser('${u.username.replace(/'/g, "\\'")}')">Zmazať</button>
-                        </td>
-                    </tr>`;
-                });
-                html += `</tbody></table>`;
-                wrap.innerHTML = html;
-            } catch (err) {
-                wrap.innerHTML = `<p class="msg">Chyba pri načítaní: ${err.message}</p>`;
-            }
-        }
-
-        function copyText(t) {
-            if (!isAuthorized) return;
-            navigator.clipboard.writeText(t).then(() => alert("Skopírované:\n" + t));
-        }
-
-        async function deleteUser(username) {
-            if (!isAuthorized) return;
-            if (!confirm(`Naozaj zmazať účet ${username}?`)) return;
-
-            await fetch(`${SUPABASE_URL}/rest/v1/hool_users?username=eq.${encodeURIComponent(username)}`, {
-                method: "DELETE",
-                headers: {
-                    "apikey": SUPABASE_ANON_KEY,
-                    "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
-                }
-            });
-            loadUsers();
-        }
-    </script>
-</body>
-</html>
