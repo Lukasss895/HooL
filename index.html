@@ -1,76 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
     <meta charset="UTF-8">
     <title>HooL - Hooligans Corporation</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
-            background-color: #1b1b1b;
-            color: #b5b5b5;
-            font-family: Arial, Tahoma, sans-serif;
+            background-color: #171a21;
+            color: #c6d4df;
+            font-family: "Motiva Sans", Arial, Tahoma, sans-serif;
             margin: 0;
             padding: 0;
         }
         .wrapper {
             width: 100%;
             min-height: 100vh;
-            margin: 0;
-            background-color: #2b2b2b;
-            border: none;
-            box-shadow: none;
+            background: radial-gradient(circle at top, #1b2838 0%, #171a21 65%);
             display: flex;
             flex-direction: column;
-            box-sizing: border-box;
         }
+        /* 2016 Steam-inspired top bar */
         header {
-            background: linear-gradient(to bottom, #4a4a4a, #2b2b2b);
-            padding: 20px 40px;
-            border-bottom: 2px solid #101010;
+            background: #171a21;
+            padding: 0 40px;
+            height: 76px;
+            border-bottom: 1px solid #2a3f5a;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
         .logo h1 {
             margin: 0;
             color: #ffffff;
-            font-size: 24px;
-            letter-spacing: 2px;
-            text-shadow: 1px 1px #000;
+            font-size: 26px;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
         }
         .logo span {
             font-size: 10px;
-            color: #999;
+            color: #66c0f4;
             text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
         }
         nav a {
-            color: #ccc;
+            color: #b8b6b4;
             text-decoration: none;
             font-size: 12px;
             font-weight: bold;
-            margin-left: 20px;
+            margin-left: 22px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
             cursor: pointer;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
         }
         nav a:hover, nav a.active {
-            color: #fff;
-            text-decoration: underline;
+            color: #ffffff;
+            border-bottom: 2px solid #66c0f4;
         }
         nav a.install-btn {
-            background: linear-gradient(to bottom, #5a5a5a, #333333);
-            color: white;
-            padding: 6px 12px;
-            border: 1px solid #1a1a1a;
+            background: linear-gradient(to bottom, #6fa720 0%, #4c780e 100%);
+            color: #e5ffbd;
+            padding: 7px 14px;
+            border: 1px solid #365409;
+            border-bottom: 1px solid #365409;
             border-radius: 2px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
         nav a.install-btn:hover {
-            background: linear-gradient(to bottom, #6a6a6a, #3d3d3d);
-            text-decoration: none;
+            background: linear-gradient(to bottom, #82be29 0%, #5b8e13 100%);
+            color: #ffffff;
+            border-bottom: 1px solid #365409;
         }
+
         .content {
-            padding: 40px;
+            padding: 32px 40px;
             flex: 1;
-            box-sizing: border-box;
+            max-width: 1060px;
+            width: 100%;
+            margin: 0 auto;
         }
         .window-pane {
             display: none;
@@ -79,76 +99,100 @@
             display: block;
         }
         .section-title {
-            border-bottom: 1px solid #444;
-            padding-bottom: 5px;
-            color: #fff;
-            font-size: 14px;
+            border-bottom: 1px solid #2b4159;
+            padding-bottom: 6px;
+            color: #ffffff;
+            font-size: 13px;
             text-transform: uppercase;
+            letter-spacing: 1px;
             margin-bottom: 20px;
             font-weight: bold;
         }
+
+        /* 2016 Store Cards */
         .games-grid {
             display: flex;
             gap: 20px;
         }
         .game-card {
-            background: #222;
-            border: 1px solid #383838;
-            padding: 20px;
+            background: linear-gradient(180deg, #223447 0%, #16202c 100%);
+            border: 1px solid #2c435c;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            padding: 22px;
             flex: 1;
-            text-align: center;
-            box-sizing: border-box;
+            text-align: left;
+            border-radius: 2px;
         }
         .game-card h3 {
-            color: #fff;
-            font-size: 16px;
-            margin: 0 0 10px 0;
+            color: #ffffff;
+            font-size: 17px;
+            margin: 0 0 8px 0;
+            letter-spacing: 0.5px;
         }
         .game-card p {
             font-size: 13px;
-            color: #999;
-            margin: 0 0 15px 0;
-            line-height: 1.4;
+            color: #8f98a0;
+            margin: 0 0 18px 0;
+            line-height: 1.45;
         }
+
         .btn {
             display: inline-block;
-            background: linear-gradient(to bottom, #5a5a5a, #333333);
-            color: white;
+            background: linear-gradient(to bottom, #3b6e9c 0%, #244768 100%);
+            color: #d7eeff;
             padding: 8px 18px;
             text-decoration: none;
             font-weight: bold;
             font-size: 12px;
-            border: 1px solid #1a1a1a;
+            border: 1px solid #172d42;
             border-radius: 2px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
             cursor: pointer;
         }
         .btn:hover {
-            background: linear-gradient(to bottom, #6a6a6a, #3d3d3d);
+            background: linear-gradient(to bottom, #4b85b8 0%, #2e5982 100%);
+            color: #ffffff;
         }
         .btn-green {
-            background: linear-gradient(to bottom, #3b6e22, #224412);
+            background: linear-gradient(to bottom, #799905 0%, #536903 100%);
+            color: #e8ff9e;
+            border: 1px solid #3c4d02;
         }
         .btn-green:hover {
-            background: linear-gradient(to bottom, #4a862b, #2b5517);
+            background: linear-gradient(to bottom, #8db206 0%, #637d04 100%);
+            color: #ffffff;
         }
+        .btn-danger {
+            background: linear-gradient(to bottom, #8f2d2d 0%, #5c1a1a 100%);
+            color: #ffd6d6;
+            border: 1px solid #3d1010;
+        }
+        .btn-danger:hover {
+            background: linear-gradient(to bottom, #a83636 0%, #702121 100%);
+            color: #ffffff;
+        }
+
         /* Game Detail */
         .game-detail-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: rgba(16, 24, 34, 0.75);
+            border: 1px solid #293e54;
+            padding: 18px 20px;
             margin-bottom: 20px;
         }
         .media-container {
-            background: #181818;
-            border: 1px solid #333;
+            background: #0e1319;
+            border: 1px solid #26384c;
             height: 300px;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #777;
-            font-size: 14px;
+            color: #677b8e;
+            font-size: 13px;
             margin-bottom: 20px;
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
         }
         .screenshots {
             display: flex;
@@ -156,72 +200,111 @@
             margin-bottom: 30px;
         }
         .screenshot-thumb {
-            background: #222;
-            border: 1px solid #444;
+            background: #121a24;
+            border: 1px solid #283c52;
             flex: 1;
             height: 120px;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #666;
+            color: #5c7082;
             font-size: 12px;
         }
-        /* Auth window */
+
+        /* Auth & Support Panels */
+        .panel-box {
+            background: rgba(16, 24, 34, 0.85);
+            border: 1px solid #293e54;
+            padding: 26px;
+            border-radius: 2px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
         .auth-container {
-            background: #222;
-            border: 1px solid #3a3a3a;
-            padding: 30px;
             display: flex;
-            justify-content: space-around;
-            max-width: 600px;
+            gap: 30px;
+            max-width: 720px;
             margin: 0 auto;
         }
         .auth-box {
-            width: 45%;
+            flex: 1;
         }
         .auth-box h3 {
-            color: #fff;
+            color: #66c0f4;
             font-size: 14px;
             text-transform: uppercase;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid #263a4f;
             padding-bottom: 8px;
             margin-top: 0;
         }
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             text-align: left;
         }
         .form-group label {
             display: block;
             font-size: 11px;
-            color: #888;
-            margin-bottom: 4px;
+            color: #8f98a0;
+            margin-bottom: 5px;
+            text-transform: uppercase;
         }
         .form-group input, .form-group textarea {
             width: 100%;
-            padding: 8px;
-            background: #181818;
-            border: 1px solid #333;
-            color: #fff;
+            padding: 8px 10px;
+            background: #10161d;
+            border: 1px solid #2b4159;
+            color: #e5eef5;
             font-size: 12px;
-            box-sizing: border-box;
+            border-radius: 2px;
             font-family: Arial, sans-serif;
         }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #66c0f4;
+        }
         .msg {
-            font-size: 11px;
-            margin-top: 8px;
-            color: #ff9999;
+            font-size: 12px;
+            margin-top: 10px;
+            color: #f28b82;
         }
         .msg-success {
-            color: #99ff99;
+            color: #a4d007;
         }
-        footer {
-            background-color: #161616;
-            color: #666;
-            text-align: center;
-            padding: 20px;
+
+        /* Local DB table */
+        table.db-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+        table.db-table th {
+            background: #131c26;
+            color: #66c0f4;
+            text-align: left;
+            padding: 9px 10px;
+            border-bottom: 1px solid #2b4159;
+            text-transform: uppercase;
             font-size: 11px;
-            border-top: 1px solid #222;
+        }
+        table.db-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #1f2f40;
+            color: #c6d4df;
+        }
+        .db-note {
+            font-size: 11px;
+            color: #7c8d9e;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        footer {
+            background-color: #101318;
+            color: #5b6875;
+            text-align: center;
+            padding: 18px;
+            font-size: 11px;
+            border-top: 1px solid #202c3a;
         }
     </style>
 </head>
@@ -231,7 +314,7 @@
         <header>
             <div class="logo">
                 <h1>HOOL</h1>
-                <span>Hooligans Corporation</span>
+                <span>Hooligans Corporation · 2016 Edition</span>
             </div>
             <nav>
                 <a onclick="switchTab('store')" id="nav-store" class="active">Store</a>
@@ -263,12 +346,12 @@
 
             <!-- PANE 1.1: GAME DETAIL -->
             <div id="pane-game-detail" class="window-pane">
-                <button class="btn" style="margin-bottom: 20px; font-size: 11px; padding: 5px 12px;" onclick="switchTab('store')">&lt; Back to Store</button>
+                <button class="btn" style="margin-bottom: 18px; font-size: 11px; padding: 6px 12px;" onclick="switchTab('store')">&lt; Back to Store</button>
                 
                 <div class="game-detail-header">
                     <div>
                         <h2 id="detail-title" style="color: #fff; margin: 0 0 5px 0; font-size: 22px;">Game Title</h2>
-                        <span id="detail-desc" style="font-size: 13px; color: #999;">Game description goes here.</span>
+                        <span id="detail-desc" style="font-size: 13px; color: #8f98a0;">Game description goes here.</span>
                     </div>
                     <div>
                         <button id="detail-add-btn" class="btn btn-green" onclick="addCurrentGameToLibrary()">Add to Library</button>
@@ -290,14 +373,14 @@
             <!-- PANE 2: LIBRARY -->
             <div id="pane-library" class="window-pane">
                 <div class="section-title">Your Game Library</div>
-                <div id="library-content" style="text-align: center; color: #777; padding: 40px;">
+                <div id="library-content" class="panel-box" style="text-align: center; color: #8f98a0; padding: 36px;">
                     Log in to view your owned HooL Corporation projects and installed games.
                 </div>
             </div>
 
             <!-- PANE 3: ACCOUNT -->
             <div id="pane-auth" class="window-pane">
-                <div id="auth-forms" class="auth-container">
+                <div id="auth-forms" class="panel-box auth-container">
                     <div class="auth-box">
                         <h3>Sign In</h3>
                         <div class="form-group">
@@ -319,6 +402,10 @@
                             <input type="text" id="reg-user" placeholder="New username">
                         </div>
                         <div class="form-group">
+                            <label>Email (for password recovery)</label>
+                            <input type="email" id="reg-email" placeholder="user@example.com">
+                        </div>
+                        <div class="form-group">
                             <label>Password</label>
                             <input type="password" id="reg-pass" placeholder="New password">
                         </div>
@@ -327,10 +414,19 @@
                     </div>
                 </div>
 
-                <div id="auth-profile" style="display: none; text-align: center; padding: 30px;">
-                    <h3 style="color: #fff; font-size: 18px;">Welcome back, <span id="profile-username" style="color: #60abf8;"></span>!</h3>
-                    <p style="font-size: 13px; color: #aaa;">You are successfully logged into the Hooligans Corporation network.</p>
-                    <button class="btn" style="background: linear-gradient(to bottom, #993333, #661111); margin-top: 15px;" onclick="handleLogout()">Log Out</button>
+                <div id="auth-profile" class="panel-box" style="display: none; text-align: center; max-width: 600px; margin: 0 auto;">
+                    <h3 style="color: #fff; font-size: 18px; margin-top: 0;">Welcome back, <span id="profile-username" style="color: #66c0f4;"></span>!</h3>
+                    <p style="font-size: 13px; color: #8f98a0;">You are successfully logged into the Hooligans Corporation network.</p>
+                    <button class="btn btn-danger" style="margin-top: 12px;" onclick="handleLogout()">Log Out</button>
+                </div>
+
+                <!-- Databáza účtov v tomto prehliadači -->
+                <div class="panel-box" style="max-width: 720px; margin: 24px auto 0 auto;">
+                    <div class="section-title" style="margin-bottom: 12px;">Account Database (Browser Storage)</div>
+                    <div id="accounts-db-table"></div>
+                    <div class="db-note">
+                        Poznámka: V čistom HTML/JS bez vlastného servera sa účty ukladajú len v <code>localStorage</code> aktuálneho prehliadača. Ak chceš vidieť registrácie z iných počítačov, prepoj registráciu s backendom (napr. Supabase) alebo si nechaj posielať notifikáciu na webhook/e-mail.
+                    </div>
                 </div>
             </div>
 
@@ -338,8 +434,8 @@
             <div id="pane-support" class="window-pane">
                 <div class="section-title">HooL Support Center</div>
                 
-                <div style="max-width: 500px; margin: 0 auto; background: #222; border: 1px solid #383838; padding: 25px;">
-                    <p style="font-size: 13px; color: #aaa; margin-top: 0;">Forgot your password or need help? Submit a ticket and it will land directly in our inbox.</p>
+                <div class="panel-box" style="max-width: 520px; margin: 0 auto;">
+                    <p style="font-size: 13px; color: #8f98a0; margin-top: 0;">Forgot your password or need help? Submit a ticket and it will land directly in our inbox.</p>
                     
                     <div class="form-group">
                         <label>Your Username</label>
@@ -356,15 +452,14 @@
                     <button class="btn btn-green" style="width: 100%; padding: 8px;" onclick="submitSupportTicket()">Submit Ticket</button>
                     <div id="support-status" class="msg"></div>
                 </div>
-
             </div>
 
             <!-- PANE 5: DOWNLOAD CLIENT -->
             <div id="pane-install" class="window-pane">
                 <div class="section-title">Download HooL Client</div>
-                <div style="text-align: center; padding: 40px;">
-                    <p style="font-size: 14px; color: #ccc; margin-bottom: 25px;">Get the official desktop client to manage all Hooligans Corporation projects directly from your PC.</p>
-                    <a href="https://github.com/Lukasss895/HooL/releases/latest/download/HooL.Setup.exe" class="btn btn-green" style="padding: 14px 35px; font-size: 15px;" download>Download HooL</a>
+                <div class="panel-box" style="text-align: center; padding: 40px;">
+                    <p style="font-size: 14px; color: #c6d4df; margin-bottom: 24px;">Get the official desktop client to manage all Hooligans Corporation projects directly from your PC.</p>
+                    <a href="https://github.com/Lukasss895/HooL/releases/latest/download/HooL.Setup.exe" class="btn btn-green" style="padding: 13px 32px; font-size: 14px;" download>Download HooL</a>
                 </div>
             </div>
 
@@ -389,21 +484,32 @@
             }
         };
 
+        function getUsersDB() {
+            return JSON.parse(localStorage.getItem('hool_users_db') || '{}');
+        }
+
+        function saveUsersDB(db) {
+            localStorage.setItem('hool_users_db', JSON.stringify(db));
+        }
+
         function switchTab(tabName) {
             document.querySelectorAll('.window-pane').forEach(pane => {
                 pane.classList.remove('active');
             });
             document.querySelectorAll('nav a').forEach(nav => {
-                if(!nav.classList.contains('install-btn')) nav.classList.remove('active');
+                if (!nav.classList.contains('install-btn')) nav.classList.remove('active');
             });
             
             document.getElementById('pane-' + tabName).classList.add('active');
             let clickedNav = document.getElementById('nav-' + tabName);
-            if(clickedNav && !clickedNav.classList.contains('install-btn')) {
+            if (clickedNav && !clickedNav.classList.contains('install-btn')) {
                 clickedNav.classList.add('active');
             }
-            if(tabName === 'library') {
+            if (tabName === 'library') {
                 updateLibraryView();
+            }
+            if (tabName === 'auth') {
+                renderAccountsDB();
             }
         }
 
@@ -468,15 +574,15 @@
 
             let userGames = JSON.parse(localStorage.getItem('hool_games_' + currentUser) || '[]');
             if (userGames.length === 0) {
-                libContainer.innerHTML = `<p style="color: #aaa; font-size: 13px;">Your library is empty. Visit the <a style="color: #60abf8; cursor: pointer;" onclick="switchTab('store')">Store</a> to add games!</p>`;
+                libContainer.innerHTML = `<p style="color: #8f98a0; font-size: 13px; margin: 0;">Your library is empty. Visit the <a style="color: #66c0f4; cursor: pointer; text-decoration: underline;" onclick="switchTab('store')">Store</a> to add games!</p>`;
                 return;
             }
 
-            let html = `<p style="color: #fff; font-size: 13px; margin-bottom: 15px;">Owned projects for <strong>${currentUser}</strong>:</p><div style="display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 600px; margin: 0 auto;">`;
+            let html = `<p style="color: #fff; font-size: 13px; margin-top: 0; margin-bottom: 15px;">Owned projects for <strong>${currentUser}</strong>:</p><div style="display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 600px; margin: 0 auto;">`;
             userGames.forEach(key => {
                 let g = gamesData[key];
-                html += `<div style="background: #222; border: 1px solid #383838; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;">
-                    <div><strong style="color:#fff; font-size:14px;">${g.title}</strong><br><span style="font-size:11px; color:#888;">Ready to play</span></div>
+                html += `<div style="background: #131c26; border: 1px solid #26384c; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;">
+                    <div><strong style="color:#fff; font-size:14px;">${g.title}</strong><br><span style="font-size:11px; color:#8f98a0;">Ready to play</span></div>
                     <button class="btn btn-green" style="padding: 6px 15px; font-size: 11px;">Play</button>
                 </div>`;
             });
@@ -546,28 +652,38 @@
                 document.getElementById('auth-forms').style.display = 'flex';
                 document.getElementById('auth-profile').style.display = 'none';
             }
+            renderAccountsDB();
         }
 
         function handleRegister() {
             let user = document.getElementById('reg-user').value.trim();
+            let email = document.getElementById('reg-email').value.trim();
             let pass = document.getElementById('reg-pass').value.trim();
             let msgBox = document.getElementById('reg-msg');
 
-            if (!user || !pass) {
+            if (!user || !email || !pass) {
                 msgBox.className = "msg";
-                msgBox.innerText = "Please fill in all fields.";
+                msgBox.innerText = "Please fill in username, email, and password.";
                 return;
             }
 
-            if (localStorage.getItem('hool_user_' + user)) {
+            let db = getUsersDB();
+            if (db[user] || localStorage.getItem('hool_user_' + user)) {
                 msgBox.className = "msg";
                 msgBox.innerText = "Username already exists.";
                 return;
             }
 
+            db[user] = { email: email, password: pass };
+            saveUsersDB(db);
             localStorage.setItem('hool_user_' + user, pass);
+
             msgBox.className = "msg msg-success";
             msgBox.innerText = "Account created! You can now log in.";
+            document.getElementById('reg-user').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-pass').value = '';
+            renderAccountsDB();
         }
 
         function handleLogin() {
@@ -575,7 +691,8 @@
             let pass = document.getElementById('login-pass').value.trim();
             let msgBox = document.getElementById('login-msg');
 
-            let savedPass = localStorage.getItem('hool_user_' + user);
+            let db = getUsersDB();
+            let savedPass = db[user] ? db[user].password : localStorage.getItem('hool_user_' + user);
 
             if (!savedPass || savedPass !== pass) {
                 msgBox.className = "msg";
@@ -592,6 +709,52 @@
             localStorage.removeItem('hool_current_user');
             checkAuth();
             switchTab('store');
+        }
+
+        function copyAccountInfo(username, email, password) {
+            const text = `Meno: ${username} | E-mail: ${email} | Heslo: ${password}`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Skopírované do schránky:\n" + text);
+            });
+        }
+
+        function renderAccountsDB() {
+            const container = document.getElementById('accounts-db-table');
+            if (!container) return;
+
+            const db = getUsersDB();
+            const entries = Object.entries(db);
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p style="color: #8f98a0; font-size: 12px; margin: 0;">Zatiaľ nie sú v tomto prehliadači uložené žiadne účty.</p>`;
+                return;
+            }
+
+            let html = `<table class="db-table">
+                <thead>
+                    <tr>
+                        <th>Meno</th>
+                        <th>E-mail</th>
+                        <th>Heslo</th>
+                        <th>Akcia</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            entries.forEach(([username, info]) => {
+                const safeUser = String(username).replace(/'/g, "\\'");
+                const safeEmail = String(info.email || '-').replace(/'/g, "\\'");
+                const safePass = String(info.password || '').replace(/'/g, "\\'");
+                html += `<tr>
+                    <td><strong>${username}</strong></td>
+                    <td>${info.email || '-'}</td>
+                    <td><code>${info.password}</code></td>
+                    <td><button class="btn" style="padding: 4px 10px; font-size: 11px;" onclick="copyAccountInfo('${safeUser}', '${safeEmail}', '${safePass}')">Kopírovať</button></td>
+                </tr>`;
+            });
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
         }
 
         window.onload = function() {
