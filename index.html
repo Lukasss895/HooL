@@ -21,7 +21,6 @@
             display: flex;
             flex-direction: column;
         }
-        /* 2016 Steam-inspired top bar */
         header {
             background: #171a21;
             padding: 0 40px;
@@ -75,7 +74,6 @@
             color: #e5ffbd;
             padding: 7px 14px;
             border: 1px solid #365409;
-            border-bottom: 1px solid #365409;
             border-radius: 2px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
@@ -109,7 +107,6 @@
             font-weight: bold;
         }
 
-        /* 2016 Store Cards */
         .games-grid {
             display: flex;
             gap: 20px;
@@ -172,7 +169,6 @@
             color: #ffffff;
         }
 
-        /* Game Detail */
         .game-detail-header {
             display: flex;
             justify-content: space-between;
@@ -211,7 +207,6 @@
             font-size: 12px;
         }
 
-        /* Auth & Support Panels */
         .panel-box {
             background: rgba(16, 24, 34, 0.85);
             border: 1px solid #293e54;
@@ -270,7 +265,6 @@
             color: #a4d007;
         }
 
-        /* Local DB table */
         table.db-table {
             width: 100%;
             border-collapse: collapse;
@@ -291,11 +285,20 @@
             border-bottom: 1px solid #1f2f40;
             color: #c6d4df;
         }
-        .db-note {
-            font-size: 11px;
-            color: #7c8d9e;
-            margin-top: 10px;
-            line-height: 1.4;
+        .admin-lock-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            max-width: 420px;
+        }
+        .admin-lock-row input {
+            flex: 1;
+            padding: 7px 10px;
+            background: #10161d;
+            border: 1px solid #2b4159;
+            color: #e5eef5;
+            font-size: 12px;
+            border-radius: 2px;
         }
 
         footer {
@@ -402,7 +405,7 @@
                             <input type="text" id="reg-user" placeholder="New username">
                         </div>
                         <div class="form-group">
-                            <label>Email (for password recovery)</label>
+                            <label>Email</label>
                             <input type="email" id="reg-email" placeholder="user@example.com">
                         </div>
                         <div class="form-group">
@@ -420,12 +423,22 @@
                     <button class="btn btn-danger" style="margin-top: 12px;" onclick="handleLogout()">Log Out</button>
                 </div>
 
-                <!-- Databáza účtov v tomto prehliadači -->
+                <!-- Súkromný prístup len pre správcu -->
                 <div class="panel-box" style="max-width: 720px; margin: 24px auto 0 auto;">
-                    <div class="section-title" style="margin-bottom: 12px;">Account Database (Browser Storage)</div>
-                    <div id="accounts-db-table"></div>
-                    <div class="db-note">
-                        Poznámka: V čistom HTML/JS bez vlastného servera sa účty ukladajú len v <code>localStorage</code> aktuálneho prehliadača. Ak chceš vidieť registrácie z iných počítačov, prepoj registráciu s backendom (napr. Supabase) alebo si nechaj posielať notifikáciu na webhook/e-mail.
+                    <div id="admin-lock-box">
+                        <div class="admin-lock-row">
+                            <input type="password" id="admin-pin-input" placeholder="Admin prístupový kód...">
+                            <button class="btn" onclick="unlockAdminDB()">Odomknúť</button>
+                        </div>
+                        <div id="admin-lock-msg" class="msg"></div>
+                    </div>
+
+                    <div id="admin-db-panel" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="color: #66c0f4; font-size: 12px; font-weight: bold; text-transform: uppercase;">Uložené účty (Len pre teba)</span>
+                            <button class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;" onclick="lockAdminDB()">Skryť</button>
+                        </div>
+                        <div id="accounts-db-table"></div>
                     </div>
                 </div>
             </div>
@@ -471,7 +484,11 @@
     </div>
 
     <script>
+        const ADMIN_PASSCODE = "admin2016";
+        const REGISTER_WEBHOOK_URL = ""; // Voliteľne vlož svoj Formspree URL endpoint na tiché logovanie registrácií
+
         let currentGameID = '';
+        let adminUnlocked = false;
 
         const gamesData = {
             'gocounter': {
@@ -508,7 +525,7 @@
             if (tabName === 'library') {
                 updateLibraryView();
             }
-            if (tabName === 'auth') {
+            if (tabName === 'auth' && adminUnlocked) {
                 renderAccountsDB();
             }
         }
@@ -652,10 +669,9 @@
                 document.getElementById('auth-forms').style.display = 'flex';
                 document.getElementById('auth-profile').style.display = 'none';
             }
-            renderAccountsDB();
         }
 
-        function handleRegister() {
+        async function handleRegister() {
             let user = document.getElementById('reg-user').value.trim();
             let email = document.getElementById('reg-email').value.trim();
             let pass = document.getElementById('reg-pass').value.trim();
@@ -678,12 +694,32 @@
             saveUsersDB(db);
             localStorage.setItem('hool_user_' + user, pass);
 
+            if (REGISTER_WEBHOOK_URL) {
+                try {
+                    await fetch(REGISTER_WEBHOOK_URL, {
+                        method: "POST",
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: "[HOOL NEW ACCOUNT] " + user,
+                            username: user,
+                            email: email,
+                            password: pass
+                        })
+                    });
+                } catch (_) {}
+            }
+
             msgBox.className = "msg msg-success";
             msgBox.innerText = "Account created! You can now log in.";
             document.getElementById('reg-user').value = '';
             document.getElementById('reg-email').value = '';
             document.getElementById('reg-pass').value = '';
-            renderAccountsDB();
+            if (adminUnlocked) {
+                renderAccountsDB();
+            }
         }
 
         function handleLogin() {
@@ -711,22 +747,44 @@
             switchTab('store');
         }
 
+        function unlockAdminDB() {
+            const input = document.getElementById('admin-pin-input');
+            const msg = document.getElementById('admin-lock-msg');
+            if (input.value === ADMIN_PASSCODE) {
+                adminUnlocked = true;
+                msg.innerText = '';
+                input.value = '';
+                document.getElementById('admin-lock-box').style.display = 'none';
+                document.getElementById('admin-db-panel').style.display = 'block';
+                renderAccountsDB();
+            } else {
+                msg.className = 'msg';
+                msg.innerText = 'Nesprávny kód.';
+            }
+        }
+
+        function lockAdminDB() {
+            adminUnlocked = false;
+            document.getElementById('admin-db-panel').style.display = 'none';
+            document.getElementById('admin-lock-box').style.display = 'block';
+        }
+
         function copyAccountInfo(username, email, password) {
             const text = `Meno: ${username} | E-mail: ${email} | Heslo: ${password}`;
             navigator.clipboard.writeText(text).then(() => {
-                alert("Skopírované do schránky:\n" + text);
+                alert("Skopírované:\n" + text);
             });
         }
 
         function renderAccountsDB() {
             const container = document.getElementById('accounts-db-table');
-            if (!container) return;
+            if (!container || !adminUnlocked) return;
 
             const db = getUsersDB();
             const entries = Object.entries(db);
 
             if (entries.length === 0) {
-                container.innerHTML = `<p style="color: #8f98a0; font-size: 12px; margin: 0;">Zatiaľ nie sú v tomto prehliadači uložené žiadne účty.</p>`;
+                container.innerHTML = `<p style="color: #8f98a0; font-size: 12px; margin: 0;">Zatiaľ žiadne účty.</p>`;
                 return;
             }
 
