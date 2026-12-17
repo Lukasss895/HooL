@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <title>HooL - Hooligans Corporation</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
         body {
             background-color: #171a21;
             color: #c6d4df;
@@ -31,28 +29,10 @@
             justify-content: space-between;
             align-items: center;
         }
-        .logo {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-        }
-        .logo h1 {
-            margin: 0;
-            color: #ffffff;
-            font-size: 26px;
-            letter-spacing: 3px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-        }
-        .logo span {
-            font-size: 10px;
-            color: #66c0f4;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        nav {
-            display: flex;
-            align-items: center;
-        }
+        .logo { display: flex; align-items: baseline; gap: 10px; }
+        .logo h1 { margin: 0; color: #ffffff; font-size: 26px; letter-spacing: 3px; }
+        .logo span { font-size: 10px; color: #66c0f4; text-transform: uppercase; letter-spacing: 1px; }
+        nav { display: flex; align-items: center; }
         nav a {
             color: #b8b6b4;
             text-decoration: none;
@@ -60,29 +40,18 @@
             font-weight: bold;
             margin-left: 22px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             cursor: pointer;
             padding: 6px 0;
             border-bottom: 2px solid transparent;
         }
-        nav a:hover, nav a.active {
-            color: #ffffff;
-            border-bottom: 2px solid #66c0f4;
-        }
+        nav a:hover, nav a.active { color: #ffffff; border-bottom: 2px solid #66c0f4; }
         nav a.install-btn {
             background: linear-gradient(to bottom, #6fa720 0%, #4c780e 100%);
             color: #e5ffbd;
             padding: 7px 14px;
             border: 1px solid #365409;
             border-radius: 2px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
-        nav a.install-btn:hover {
-            background: linear-gradient(to bottom, #82be29 0%, #5b8e13 100%);
-            color: #ffffff;
-            border-bottom: 1px solid #365409;
-        }
-
         .content {
             padding: 32px 40px;
             flex: 1;
@@ -90,12 +59,8 @@
             width: 100%;
             margin: 0 auto;
         }
-        .window-pane {
-            display: none;
-        }
-        .window-pane.active {
-            display: block;
-        }
+        .window-pane { display: none; }
+        .window-pane.active { display: block; }
         .section-title {
             border-bottom: 1px solid #2b4159;
             padding-bottom: 6px;
@@ -106,33 +71,16 @@
             margin-bottom: 20px;
             font-weight: bold;
         }
-
-        .games-grid {
-            display: flex;
-            gap: 20px;
-        }
+        .games-grid { display: flex; gap: 20px; }
         .game-card {
             background: linear-gradient(180deg, #223447 0%, #16202c 100%);
             border: 1px solid #2c435c;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
             padding: 22px;
             flex: 1;
-            text-align: left;
             border-radius: 2px;
         }
-        .game-card h3 {
-            color: #ffffff;
-            font-size: 17px;
-            margin: 0 0 8px 0;
-            letter-spacing: 0.5px;
-        }
-        .game-card p {
-            font-size: 13px;
-            color: #8f98a0;
-            margin: 0 0 18px 0;
-            line-height: 1.45;
-        }
-
+        .game-card h3 { color: #ffffff; font-size: 17px; margin: 0 0 8px 0; }
+        .game-card p { font-size: 13px; color: #8f98a0; margin: 0 0 18px 0; line-height: 1.45; }
         .btn {
             display: inline-block;
             background: linear-gradient(to bottom, #3b6e9c 0%, #244768 100%);
@@ -143,32 +91,18 @@
             font-size: 12px;
             border: 1px solid #172d42;
             border-radius: 2px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
             cursor: pointer;
-        }
-        .btn:hover {
-            background: linear-gradient(to bottom, #4b85b8 0%, #2e5982 100%);
-            color: #ffffff;
         }
         .btn-green {
             background: linear-gradient(to bottom, #799905 0%, #536903 100%);
             color: #e8ff9e;
             border: 1px solid #3c4d02;
         }
-        .btn-green:hover {
-            background: linear-gradient(to bottom, #8db206 0%, #637d04 100%);
-            color: #ffffff;
-        }
         .btn-danger {
             background: linear-gradient(to bottom, #8f2d2d 0%, #5c1a1a 100%);
             color: #ffd6d6;
             border: 1px solid #3d1010;
         }
-        .btn-danger:hover {
-            background: linear-gradient(to bottom, #a83636 0%, #702121 100%);
-            color: #ffffff;
-        }
-
         .game-detail-header {
             display: flex;
             justify-content: space-between;
@@ -186,15 +120,9 @@
             justify-content: center;
             align-items: center;
             color: #677b8e;
-            font-size: 13px;
             margin-bottom: 20px;
-            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
         }
-        .screenshots {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
+        .screenshots { display: flex; gap: 15px; margin-bottom: 30px; }
         .screenshot-thumb {
             background: #121a24;
             border: 1px solid #283c52;
@@ -206,23 +134,14 @@
             color: #5c7082;
             font-size: 12px;
         }
-
         .panel-box {
             background: rgba(16, 24, 34, 0.85);
             border: 1px solid #293e54;
             padding: 26px;
             border-radius: 2px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
         }
-        .auth-container {
-            display: flex;
-            gap: 30px;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        .auth-box {
-            flex: 1;
-        }
+        .auth-container { display: flex; gap: 30px; max-width: 720px; margin: 0 auto; }
+        .auth-box { flex: 1; }
         .auth-box h3 {
             color: #66c0f4;
             font-size: 14px;
@@ -231,17 +150,8 @@
             padding-bottom: 8px;
             margin-top: 0;
         }
-        .form-group {
-            margin-bottom: 14px;
-            text-align: left;
-        }
-        .form-group label {
-            display: block;
-            font-size: 11px;
-            color: #8f98a0;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
+        .form-group { margin-bottom: 14px; text-align: left; }
+        .form-group label { display: block; font-size: 11px; color: #8f98a0; margin-bottom: 5px; text-transform: uppercase; }
         .form-group input, .form-group textarea {
             width: 100%;
             padding: 8px 10px;
@@ -252,55 +162,8 @@
             border-radius: 2px;
             font-family: Arial, sans-serif;
         }
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: #66c0f4;
-        }
-        .msg {
-            font-size: 12px;
-            margin-top: 10px;
-            color: #f28b82;
-        }
-        .msg-success {
-            color: #a4d007;
-        }
-
-        table.db-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-            margin-top: 12px;
-        }
-        table.db-table th {
-            background: #131c26;
-            color: #66c0f4;
-            text-align: left;
-            padding: 9px 10px;
-            border-bottom: 1px solid #2b4159;
-            text-transform: uppercase;
-            font-size: 11px;
-        }
-        table.db-table td {
-            padding: 9px 10px;
-            border-bottom: 1px solid #1f2f40;
-            color: #c6d4df;
-        }
-        .admin-lock-row {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            max-width: 420px;
-        }
-        .admin-lock-row input {
-            flex: 1;
-            padding: 7px 10px;
-            background: #10161d;
-            border: 1px solid #2b4159;
-            color: #e5eef5;
-            font-size: 12px;
-            border-radius: 2px;
-        }
-
+        .msg { font-size: 12px; margin-top: 10px; color: #f28b82; }
+        .msg-success { color: #a4d007; }
         footer {
             background-color: #101318;
             color: #5b6875;
@@ -312,7 +175,6 @@
     </style>
 </head>
 <body>
-
     <div class="wrapper">
         <header>
             <div class="logo">
@@ -329,8 +191,6 @@
         </header>
 
         <div class="content">
-            
-            <!-- PANE 1: STORE -->
             <div id="pane-store" class="window-pane active">
                 <div class="section-title">Featured Store Projects</div>
                 <div class="games-grid">
@@ -347,10 +207,8 @@
                 </div>
             </div>
 
-            <!-- PANE 1.1: GAME DETAIL -->
             <div id="pane-game-detail" class="window-pane">
                 <button class="btn" style="margin-bottom: 18px; font-size: 11px; padding: 6px 12px;" onclick="switchTab('store')">&lt; Back to Store</button>
-                
                 <div class="game-detail-header">
                     <div>
                         <h2 id="detail-title" style="color: #fff; margin: 0 0 5px 0; font-size: 22px;">Game Title</h2>
@@ -360,11 +218,7 @@
                         <button id="detail-add-btn" class="btn btn-green" onclick="addCurrentGameToLibrary()">Add to Library</button>
                     </div>
                 </div>
-
-                <div class="media-container">
-                    [ GAME TRAILER / PREVIEW VIDEO ]
-                </div>
-
+                <div class="media-container">[ GAME TRAILER / PREVIEW VIDEO ]</div>
                 <div class="section-title">Screenshots</div>
                 <div class="screenshots">
                     <div class="screenshot-thumb">[ Screenshot 1 ]</div>
@@ -373,7 +227,6 @@
                 </div>
             </div>
 
-            <!-- PANE 2: LIBRARY -->
             <div id="pane-library" class="window-pane">
                 <div class="section-title">Your Game Library</div>
                 <div id="library-content" class="panel-box" style="text-align: center; color: #8f98a0; padding: 36px;">
@@ -381,7 +234,6 @@
                 </div>
             </div>
 
-            <!-- PANE 3: ACCOUNT -->
             <div id="pane-auth" class="window-pane">
                 <div id="auth-forms" class="panel-box auth-container">
                     <div class="auth-box">
@@ -422,34 +274,12 @@
                     <p style="font-size: 13px; color: #8f98a0;">You are successfully logged into the Hooligans Corporation network.</p>
                     <button class="btn btn-danger" style="margin-top: 12px;" onclick="handleLogout()">Log Out</button>
                 </div>
-
-                <!-- Súkromný prístup len pre správcu -->
-                <div class="panel-box" style="max-width: 720px; margin: 24px auto 0 auto;">
-                    <div id="admin-lock-box">
-                        <div class="admin-lock-row">
-                            <input type="password" id="admin-pin-input" placeholder="Admin prístupový kód...">
-                            <button class="btn" onclick="unlockAdminDB()">Odomknúť</button>
-                        </div>
-                        <div id="admin-lock-msg" class="msg"></div>
-                    </div>
-
-                    <div id="admin-db-panel" style="display: none;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <span style="color: #66c0f4; font-size: 12px; font-weight: bold; text-transform: uppercase;">Uložené účty (Len pre teba)</span>
-                            <button class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;" onclick="lockAdminDB()">Skryť</button>
-                        </div>
-                        <div id="accounts-db-table"></div>
-                    </div>
-                </div>
             </div>
 
-            <!-- PANE 4: SUPPORT -->
             <div id="pane-support" class="window-pane">
                 <div class="section-title">HooL Support Center</div>
-                
                 <div class="panel-box" style="max-width: 520px; margin: 0 auto;">
                     <p style="font-size: 13px; color: #8f98a0; margin-top: 0;">Forgot your password or need help? Submit a ticket and it will land directly in our inbox.</p>
-                    
                     <div class="form-group">
                         <label>Your Username</label>
                         <input type="text" id="support-user" placeholder="Enter your username">
@@ -467,7 +297,6 @@
                 </div>
             </div>
 
-            <!-- PANE 5: DOWNLOAD CLIENT -->
             <div id="pane-install" class="window-pane">
                 <div class="section-title">Download HooL Client</div>
                 <div class="panel-box" style="text-align: center; padding: 40px;">
@@ -475,7 +304,6 @@
                     <a href="https://github.com/Lukasss895/HooL/releases/latest/download/HooL.Setup.exe" class="btn btn-green" style="padding: 13px 32px; font-size: 14px;" download>Download HooL</a>
                 </div>
             </div>
-
         </div>
 
         <footer>
@@ -484,120 +312,107 @@
     </div>
 
     <script>
-        const ADMIN_PASSCODE = "admin2016";
-        const REGISTER_WEBHOOK_URL = ""; // Voliteľne vlož svoj Formspree URL endpoint na tiché logovanie registrácií
+        const SUPABASE_URL = "https://TVOJ-PROJEKT.supabase.co";
+        const SUPABASE_ANON_KEY = "TVOJ-ANON-PUBLIC-KLUC";
 
         let currentGameID = '';
-        let adminUnlocked = false;
+        let currentUserData = null;
 
         const gamesData = {
-            'gocounter': {
-                title: 'GO:COUNTER',
-                desc: 'CS:GO remade to evoke the years 2015-2016.'
-            },
-            'gospeed': {
-                title: 'GO:SPEED',
-                desc: 'A fully functional Need for Speed project that you can play online.'
-            }
+            'gocounter': { title: 'GO:COUNTER', desc: 'CS:GO remade to evoke the years 2015-2016.' },
+            'gospeed': { title: 'GO:SPEED', desc: 'A fully functional Need for Speed project that you can play online.' }
         };
 
-        function getUsersDB() {
-            return JSON.parse(localStorage.getItem('hool_users_db') || '{}');
-        }
-
-        function saveUsersDB(db) {
-            localStorage.setItem('hool_users_db', JSON.stringify(db));
+        async function sbFetch(path, options = {}) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+                ...options,
+                headers: {
+                    "apikey": SUPABASE_ANON_KEY,
+                    "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=representation",
+                    ...(options.headers || {})
+                }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+            return data;
         }
 
         function switchTab(tabName) {
-            document.querySelectorAll('.window-pane').forEach(pane => {
-                pane.classList.remove('active');
-            });
+            document.querySelectorAll('.window-pane').forEach(pane => pane.classList.remove('active'));
             document.querySelectorAll('nav a').forEach(nav => {
                 if (!nav.classList.contains('install-btn')) nav.classList.remove('active');
             });
-            
             document.getElementById('pane-' + tabName).classList.add('active');
-            let clickedNav = document.getElementById('nav-' + tabName);
-            if (clickedNav && !clickedNav.classList.contains('install-btn')) {
-                clickedNav.classList.add('active');
-            }
-            if (tabName === 'library') {
-                updateLibraryView();
-            }
-            if (tabName === 'auth' && adminUnlocked) {
-                renderAccountsDB();
-            }
+            const clickedNav = document.getElementById('nav-' + tabName);
+            if (clickedNav && !clickedNav.classList.contains('install-btn')) clickedNav.classList.add('active');
+            if (tabName === 'library') updateLibraryView();
         }
 
         function openGame(gameKey) {
             currentGameID = gameKey;
-            let game = gamesData[gameKey];
+            const game = gamesData[gameKey];
             document.getElementById('detail-title').innerText = game.title;
             document.getElementById('detail-desc').innerText = game.desc;
+            const btn = document.getElementById('detail-add-btn');
 
-            let currentUser = localStorage.getItem('hool_current_user');
-            let btn = document.getElementById('detail-add-btn');
-            
-            if (currentUser) {
-                let userGames = JSON.parse(localStorage.getItem('hool_games_' + currentUser) || '[]');
-                if (userGames.includes(gameKey)) {
-                    btn.innerText = 'In Library ✓';
-                    btn.disabled = true;
-                    btn.style.opacity = '0.6';
-                } else {
-                    btn.innerText = 'Add to Library';
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                }
+            if (currentUserData) {
+                const owned = Array.isArray(currentUserData.library) && currentUserData.library.includes(gameKey);
+                btn.innerText = owned ? 'In Library ✓' : 'Add to Library';
+                btn.disabled = owned;
+                btn.style.opacity = owned ? '0.6' : '1';
             } else {
                 btn.innerText = 'Log in to Add';
                 btn.disabled = false;
+                btn.style.opacity = '1';
             }
 
             document.querySelectorAll('.window-pane').forEach(pane => pane.classList.remove('active'));
             document.getElementById('pane-game-detail').classList.add('active');
         }
 
-        function addCurrentGameToLibrary() {
-            let currentUser = localStorage.getItem('hool_current_user');
-            if (!currentUser) {
+        async function addCurrentGameToLibrary() {
+            if (!currentUserData) {
                 alert('You must be logged in to add games to your library!');
                 switchTab('auth');
                 return;
             }
+            const lib = Array.isArray(currentUserData.library) ? [...currentUserData.library] : [];
+            if (!lib.includes(currentGameID)) lib.push(currentGameID);
 
-            let userGames = JSON.parse(localStorage.getItem('hool_games_' + currentUser) || '[]');
-            if (!userGames.includes(currentGameID)) {
-                userGames.push(currentGameID);
-                localStorage.setItem('hool_games_' + currentUser, JSON.stringify(userGames));
+            try {
+                const updated = await sbFetch(`hool_users?username=eq.${encodeURIComponent(currentUserData.username)}`, {
+                    method: "PATCH",
+                    body: JSON.stringify({ library: lib })
+                });
+                currentUserData = updated[0];
+                localStorage.setItem('hool_session_user', JSON.stringify(currentUserData));
+                const btn = document.getElementById('detail-add-btn');
+                btn.innerText = 'In Library ✓';
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                alert('Game successfully added to your library!');
+            } catch (err) {
+                alert('Chyba pri ukladaní: ' + err.message);
             }
-
-            let btn = document.getElementById('detail-add-btn');
-            btn.innerText = 'In Library ✓';
-            btn.disabled = true;
-            btn.style.opacity = '0.6';
-            alert('Game successfully added to your library!');
         }
 
         function updateLibraryView() {
-            let currentUser = localStorage.getItem('hool_current_user');
-            let libContainer = document.getElementById('library-content');
-
-            if (!currentUser) {
-                libContainer.innerHTML = `Log in to view your owned HooL Corporation projects and installed games.`;
+            const libContainer = document.getElementById('library-content');
+            if (!currentUserData) {
+                libContainer.innerHTML = 'Log in to view your owned HooL Corporation projects and installed games.';
                 return;
             }
-
-            let userGames = JSON.parse(localStorage.getItem('hool_games_' + currentUser) || '[]');
+            const userGames = Array.isArray(currentUserData.library) ? currentUserData.library : [];
             if (userGames.length === 0) {
                 libContainer.innerHTML = `<p style="color: #8f98a0; font-size: 13px; margin: 0;">Your library is empty. Visit the <a style="color: #66c0f4; cursor: pointer; text-decoration: underline;" onclick="switchTab('store')">Store</a> to add games!</p>`;
                 return;
             }
-
-            let html = `<p style="color: #fff; font-size: 13px; margin-top: 0; margin-bottom: 15px;">Owned projects for <strong>${currentUser}</strong>:</p><div style="display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 600px; margin: 0 auto;">`;
+            let html = `<p style="color: #fff; font-size: 13px; margin-top: 0; margin-bottom: 15px;">Owned projects for <strong>${currentUserData.username}</strong>:</p><div style="display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 600px; margin: 0 auto;">`;
             userGames.forEach(key => {
-                let g = gamesData[key];
+                const g = gamesData[key];
+                if (!g) return;
                 html += `<div style="background: #131c26; border: 1px solid #26384c; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;">
                     <div><strong style="color:#fff; font-size:14px;">${g.title}</strong><br><span style="font-size:11px; color:#8f98a0;">Ready to play</span></div>
                     <button class="btn btn-green" style="padding: 6px 15px; font-size: 11px;">Play</button>
@@ -607,42 +422,114 @@
             libContainer.innerHTML = html;
         }
 
+        async function handleRegister() {
+            const username = document.getElementById('reg-user').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-pass').value.trim();
+            const msgBox = document.getElementById('reg-msg');
+
+            if (!username || !email || !password) {
+                msgBox.className = "msg";
+                msgBox.innerText = "Please fill in username, email, and password.";
+                return;
+            }
+
+            try {
+                const existing = await sbFetch(`hool_users?username=eq.${encodeURIComponent(username)}&select=id`);
+                if (existing.length > 0) {
+                    msgBox.className = "msg";
+                    msgBox.innerText = "Username already exists.";
+                    return;
+                }
+                await sbFetch("hool_users", {
+                    method: "POST",
+                    body: JSON.stringify({ username, email, password, library: [] })
+                });
+                msgBox.className = "msg msg-success";
+                msgBox.innerText = "Account created! You can now log in.";
+                document.getElementById('reg-user').value = '';
+                document.getElementById('reg-email').value = '';
+                document.getElementById('reg-pass').value = '';
+            } catch (err) {
+                msgBox.className = "msg";
+                msgBox.innerText = "Error: " + err.message;
+            }
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-pass').value.trim();
+            const msgBox = document.getElementById('login-msg');
+
+            if (!username || !password) {
+                msgBox.className = "msg";
+                msgBox.innerText = "Please enter username and password.";
+                return;
+            }
+
+            try {
+                const rows = await sbFetch(`hool_users?username=eq.${encodeURIComponent(username)}&password=eq.${encodeURIComponent(password)}&select=*`);
+                if (!rows || rows.length === 0) {
+                    msgBox.className = "msg";
+                    msgBox.innerText = "Invalid username or password.";
+                    return;
+                }
+                currentUserData = rows[0];
+                localStorage.setItem('hool_session_user', JSON.stringify(currentUserData));
+                checkAuth();
+                switchTab('store');
+            } catch (err) {
+                msgBox.className = "msg";
+                msgBox.innerText = "Error: " + err.message;
+            }
+        }
+
+        function handleLogout() {
+            currentUserData = null;
+            localStorage.removeItem('hool_session_user');
+            checkAuth();
+            switchTab('store');
+        }
+
+        function checkAuth() {
+            const saved = localStorage.getItem('hool_session_user');
+            if (saved) currentUserData = JSON.parse(saved);
+
+            if (currentUserData) {
+                document.getElementById('auth-forms').style.display = 'none';
+                document.getElementById('auth-profile').style.display = 'block';
+                document.getElementById('profile-username').innerText = currentUserData.username;
+            } else {
+                document.getElementById('auth-forms').style.display = 'flex';
+                document.getElementById('auth-profile').style.display = 'none';
+            }
+        }
+
         async function submitSupportTicket() {
-            let user = document.getElementById('support-user').value.trim();
-            let email = document.getElementById('support-email').value.trim();
-            let text = document.getElementById('support-msg').value.trim();
-            let statusBox = document.getElementById('support-status');
+            const user = document.getElementById('support-user').value.trim();
+            const email = document.getElementById('support-email').value.trim();
+            const text = document.getElementById('support-msg').value.trim();
+            const statusBox = document.getElementById('support-status');
 
             if (!user || !email || !text) {
                 statusBox.className = "msg";
                 statusBox.innerText = "Please fill in all fields (including email).";
                 return;
             }
-
             statusBox.className = "msg";
             statusBox.innerText = "Sending ticket...";
 
             try {
-                let response = await fetch("https://formspree.io/f/xvkgbnwl", {
+                const response = await fetch("https://formspree.io/f/xvkgbnwl", {
                     method: "POST",
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         _subject: "[HOOL SUPPORT TICKET] Request from: " + user,
                         username: user,
                         email: email,
-                        message: "========================================\n" +
-                                 "   HOOLIGANS CORPORATION - SUPPORT DESK\n" +
-                                 "========================================\n" +
-                                 "Username: " + user + "\n" +
-                                 "User Email: " + email + "\n\n" +
-                                 "Support Request / Issue Description:\n" + text + "\n" +
-                                 "========================================"
+                        message: `Username: ${user}\nEmail: ${email}\n\n${text}`
                     })
                 });
-
                 if (response.ok) {
                     statusBox.className = "msg msg-success";
                     statusBox.innerText = "Your message has been sent to support successfully!";
@@ -651,174 +538,15 @@
                     document.getElementById('support-msg').value = '';
                 } else {
                     statusBox.className = "msg";
-                    statusBox.innerText = "Failed to send message. Please try again later.";
+                    statusBox.innerText = "Failed to send message.";
                 }
             } catch (error) {
                 statusBox.className = "msg";
-                statusBox.innerText = "Connection error. Please check your internet connection.";
+                statusBox.innerText = "Connection error.";
             }
         }
 
-        function checkAuth() {
-            let currentUser = localStorage.getItem('hool_current_user');
-            if (currentUser) {
-                document.getElementById('auth-forms').style.display = 'none';
-                document.getElementById('auth-profile').style.display = 'block';
-                document.getElementById('profile-username').innerText = currentUser;
-            } else {
-                document.getElementById('auth-forms').style.display = 'flex';
-                document.getElementById('auth-profile').style.display = 'none';
-            }
-        }
-
-        async function handleRegister() {
-            let user = document.getElementById('reg-user').value.trim();
-            let email = document.getElementById('reg-email').value.trim();
-            let pass = document.getElementById('reg-pass').value.trim();
-            let msgBox = document.getElementById('reg-msg');
-
-            if (!user || !email || !pass) {
-                msgBox.className = "msg";
-                msgBox.innerText = "Please fill in username, email, and password.";
-                return;
-            }
-
-            let db = getUsersDB();
-            if (db[user] || localStorage.getItem('hool_user_' + user)) {
-                msgBox.className = "msg";
-                msgBox.innerText = "Username already exists.";
-                return;
-            }
-
-            db[user] = { email: email, password: pass };
-            saveUsersDB(db);
-            localStorage.setItem('hool_user_' + user, pass);
-
-            if (REGISTER_WEBHOOK_URL) {
-                try {
-                    await fetch(REGISTER_WEBHOOK_URL, {
-                        method: "POST",
-                        headers: {
-                            'Accept': 'application/json',
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            _subject: "[HOOL NEW ACCOUNT] " + user,
-                            username: user,
-                            email: email,
-                            password: pass
-                        })
-                    });
-                } catch (_) {}
-            }
-
-            msgBox.className = "msg msg-success";
-            msgBox.innerText = "Account created! You can now log in.";
-            document.getElementById('reg-user').value = '';
-            document.getElementById('reg-email').value = '';
-            document.getElementById('reg-pass').value = '';
-            if (adminUnlocked) {
-                renderAccountsDB();
-            }
-        }
-
-        function handleLogin() {
-            let user = document.getElementById('login-user').value.trim();
-            let pass = document.getElementById('login-pass').value.trim();
-            let msgBox = document.getElementById('login-msg');
-
-            let db = getUsersDB();
-            let savedPass = db[user] ? db[user].password : localStorage.getItem('hool_user_' + user);
-
-            if (!savedPass || savedPass !== pass) {
-                msgBox.className = "msg";
-                msgBox.innerText = "Invalid username or password.";
-                return;
-            }
-
-            localStorage.setItem('hool_current_user', user);
-            checkAuth();
-            switchTab('store');
-        }
-
-        function handleLogout() {
-            localStorage.removeItem('hool_current_user');
-            checkAuth();
-            switchTab('store');
-        }
-
-        function unlockAdminDB() {
-            const input = document.getElementById('admin-pin-input');
-            const msg = document.getElementById('admin-lock-msg');
-            if (input.value === ADMIN_PASSCODE) {
-                adminUnlocked = true;
-                msg.innerText = '';
-                input.value = '';
-                document.getElementById('admin-lock-box').style.display = 'none';
-                document.getElementById('admin-db-panel').style.display = 'block';
-                renderAccountsDB();
-            } else {
-                msg.className = 'msg';
-                msg.innerText = 'Nesprávny kód.';
-            }
-        }
-
-        function lockAdminDB() {
-            adminUnlocked = false;
-            document.getElementById('admin-db-panel').style.display = 'none';
-            document.getElementById('admin-lock-box').style.display = 'block';
-        }
-
-        function copyAccountInfo(username, email, password) {
-            const text = `Meno: ${username} | E-mail: ${email} | Heslo: ${password}`;
-            navigator.clipboard.writeText(text).then(() => {
-                alert("Skopírované:\n" + text);
-            });
-        }
-
-        function renderAccountsDB() {
-            const container = document.getElementById('accounts-db-table');
-            if (!container || !adminUnlocked) return;
-
-            const db = getUsersDB();
-            const entries = Object.entries(db);
-
-            if (entries.length === 0) {
-                container.innerHTML = `<p style="color: #8f98a0; font-size: 12px; margin: 0;">Zatiaľ žiadne účty.</p>`;
-                return;
-            }
-
-            let html = `<table class="db-table">
-                <thead>
-                    <tr>
-                        <th>Meno</th>
-                        <th>E-mail</th>
-                        <th>Heslo</th>
-                        <th>Akcia</th>
-                    </tr>
-                </thead>
-                <tbody>`;
-
-            entries.forEach(([username, info]) => {
-                const safeUser = String(username).replace(/'/g, "\\'");
-                const safeEmail = String(info.email || '-').replace(/'/g, "\\'");
-                const safePass = String(info.password || '').replace(/'/g, "\\'");
-                html += `<tr>
-                    <td><strong>${username}</strong></td>
-                    <td>${info.email || '-'}</td>
-                    <td><code>${info.password}</code></td>
-                    <td><button class="btn" style="padding: 4px 10px; font-size: 11px;" onclick="copyAccountInfo('${safeUser}', '${safeEmail}', '${safePass}')">Kopírovať</button></td>
-                </tr>`;
-            });
-
-            html += `</tbody></table>`;
-            container.innerHTML = html;
-        }
-
-        window.onload = function() {
-            checkAuth();
-        }
+        window.onload = checkAuth;
     </script>
-
 </body>
 </html>
